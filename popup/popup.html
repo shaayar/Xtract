@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Section Copier</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Section Copier</h1>
+      <p>Extract clean HTML/CSS and detect tech stacks.</p>
+    </header>
+
+    <section class="actions">
+      <button id="pickSection" class="primary">Pick Section</button>
+      <button id="detectTech" class="ghost">Detect Tech Stack</button>
+    </section>
+
+    <section id="status" class="status">
+      <div class="status-title">Status</div>
+      <div id="statusMessage" class="status-message">Idle</div>
+    </section>
+
+    <section id="selectionPanel" class="panel hidden">
+      <div class="panel-title">Section Captured</div>
+      
+      <div class="conversion-section">
+        <div class="panel-subtitle">Convert CSS Framework:</div>
+        <div class="button-row">
+          <select id="frameworkSelect" class="framework-select">
+            <option value="none">None (Original CSS)</option>
+            <option value="tailwind">Tailwind CSS</option>
+            <option value="bootstrap">Bootstrap</option>
+            <option value="sass">SASS/SCSS</option>
+          </select>
+          <button id="convertBtn" class="primary">Convert</button>
+        </div>
+      </div>
+      
+      <div class="button-row">
+        <button id="copyHtml">Copy HTML</button>
+        <button id="copyCss">Copy CSS</button>
+      </div>
+      <div class="button-row">
+        <button id="copyBoth" class="primary">Copy Both</button>
+        <button id="newSelection" class="ghost">New Selection</button>
+      </div>
+      <div class="button-row">
+        <button id="downloadBundle" class="ghost">Download Bundle</button>
+        <button id="downloadSingle">Download HTML</button>
+      </div>
+    </section>
+
+    <section id="previewPanel" class="panel hidden">
+      <div class="panel-title">Preview</div>
+      <div class="button-row">
+        <button id="previewHtml" class="ghost">HTML</button>
+        <button id="previewCss" class="ghost">CSS</button>
+      </div>
+      <div class="button-row">
+        <button id="previewBoth" class="primary">Both</button>
+        <button id="previewClear">Clear</button>
+      </div>
+      <pre id="previewOutput" class="preview-output"></pre>
+    </section>
+
+    <section id="techPanel" class="panel hidden">
+      <div class="panel-title">Tech Stack Detected</div>
+      <div id="techOutput" class="tech-output"></div>
+      <button id="copyTech" class="ghost">Copy Tech Stack Info</button>
+    </section>
+
+    <footer class="footer">
+      <div class="shortcut">ESC: cancel picker</div>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

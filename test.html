@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Page for Xtract Extension</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        .hero {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .hero h1 {
+            font-size: 3em;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .button {
+            background: #4CAF50;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        .button:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <h1>Xtract Test Page</h1>
+            <p>Test the Chrome extension functionality</p>
+        </header>
+
+        <section class="section">
+            <h2>About This Test</h2>
+            <p>This page contains various sections that you can select with the Xtract extension to test its functionality.</p>
+            <button class="button">Test Button</button>
+        </section>
+
+        <section class="section">
+            <h2>Features to Test</h2>
+            <ul>
+                <li>Section selection and highlighting</li>
+                <li>HTML extraction</li>
+                <li>CSS extraction</li>
+                <li>Tech stack detection</li>
+                <li>Download functionality</li>
+            </ul>
+        </section>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Card 1</h3>
+                <p>Test content for selection</p>
+            </div>
+            <div class="card">
+                <h3>Card 2</h3>
+                <p>Another test element</p>
+            </div>
+            <div class="card">
+                <h3>Card 3</h3>
+                <p>Third card content</p>
+            </div>
+        </div>
+
+        <footer class="section">
+            <p>© 2024 Test Page for Xtract Extension</p>
+        </footer>
+    </div>
+
+    <script>
+        // Add some interactive elements
+        document.querySelectorAll('.button').forEach(button => {
+            button.addEventListener('click', function() {
+                alert('Button clicked!');
+            });
+        });
+    </script>
+</body>
+</html>

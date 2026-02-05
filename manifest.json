@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Xtract",
+  "version": "1.0.0",
+  "description": "Extract clean HTML/CSS sections and detect website tech stacks",
+  "permissions": ["activeTab", "scripting", "downloads"],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content-bundle.js"],
+      "css": ["content/highlighter.css"]
+    }
+  ]
+}
