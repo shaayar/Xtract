@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Section Copier</title>
+  <title>Xtract</title>
   <link rel="stylesheet" href="popup.css" />
 </head>
 <body>
   <div class="app">
     <header class="header">
-      <h1>Section Copier</h1>
+      <h1>Xtract</h1>
       <p>Extract clean HTML/CSS and detect tech stacks.</p>
     </header>
 
@@ -25,6 +25,28 @@
 
     <section id="selectionPanel" class="panel hidden">
       <div class="panel-title">Section Captured</div>
+      
+      <div class="panel-section">
+        <h3>⚙️ Settings</h3>
+        <div class="settings-group">
+          <label class="setting-item">
+            <input type="checkbox" id="autoDetectTech" checked>
+            <span>Auto-detect tech stack on selection</span>
+          </label>
+          <label class="setting-item">
+            <input type="checkbox" id="showTooltip" checked>
+            <span>Show element tooltip on hover</span>
+          </label>
+          <label class="setting-item">
+            <input type="checkbox" id="autoOpenPopup" checked>
+            <span>Auto-open popup after selection</span>
+          </label>
+          <label class="setting-item">
+            <input type="checkbox" id="compactMode">
+            <span>Compact mode (smaller popup)</span>
+          </label>
+        </div>
+      </div>
       
       <div class="conversion-section">
         <div class="panel-subtitle">Convert CSS Framework:</div>
@@ -72,8 +94,66 @@
       <button id="copyTech" class="ghost">Copy Tech Stack Info</button>
     </section>
 
+    <!-- Keyboard Shortcuts Modal -->
+    <!-- <div id="shortcutsModal" class="modal hidden">
+      <div class="modal-content">
+        <h3>⌨️ Keyboard Shortcuts</h3>
+        <div class="shortcuts-grid">
+          <div class="shortcut-item">
+            <kbd>P</kbd>
+            <span>Pick Section</span>
+          </div>
+          <div class="shortcut-item">
+            <kbd>D</kbd>
+            <span>Detect Tech Stack</span>
+          </div>
+          <div class="shortcut-item">
+            <kbd>C</kbd>
+            <span>Copy HTML</span>
+          </div>
+          <div class="shortcut-item">
+            <kbd>S</kbd>
+            <span>Copy CSS</span>
+          </div>
+          <div class="shortcut-item">
+            <kbd>A</kbd>
+            <span>Copy All</span>
+          </div>
+          <div class="shortcut-item">
+            <kbd>N</kbd>
+            <span>New Selection</span>
+          </div>
+          <div class="shortcut-item">
+            <kbd>1</kbd>
+            <span>Preview HTML</span>
+          </div>
+          <div class="shortcut-item">
+            <kbd>2</kbd>
+            <span>Preview CSS</span>
+          </div>
+          <div class="shortcut-item">
+            <kbd>3</kbd>
+            <span>Preview Both</span>
+          </div>
+          <div class="shortcut-item">
+            <kbd>X</kbd>
+            <span>Clear Preview</span>
+          </div>
+          <div class="shortcut-item">
+            <kbd>B</kbd>
+            <span>Download Bundle</span>
+          </div>
+          <div class="shortcut-item">
+            <kbd>ESC</kbd>
+            <span>Close Popup</span>
+          </div>
+        </div>
+        <button id="closeShortcuts" class="close-btn">×</button>
+      </div>
+    </div> -->
+
     <footer class="footer">
-      <div class="shortcut">ESC: cancel picker</div>
+      <div class="version">Xtract v1.0.0</div>
     </footer>
   </div>
 

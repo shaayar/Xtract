@@ -73,18 +73,21 @@ Tested on various websites for compatibility:
 
 ```
 Xtract/
-├── manifest.json                 # Extension configuration
+├── manifest.json               # Extension configuration
 ├── icons/                      # Extension icons (16, 48, 128px)
 ├── popup/                      # Extension popup UI
-│   ├── popup.html             # Popup structure
-│   ├── popup.js               # Popup logic & framework conversion
+│   ├── popup.html              # Popup structure
+│   ├── popup.js                # Popup logic & framework conversion
 │   └── popup.css               # Popup styling
-├── content/                     # Content scripts
-│   ├── content-bundle.js      # Main functionality (bundled)
+├── content/                    # Content scripts
+│   ├── content-bundle.js       # Main functionality (bundled)
 │   └── highlighter.css         # Selection overlay styles
-├── test.html                    # Test page for development
-├── plan.md                      # Development roadmap
-└── README.md                    # This file
+├── background/                 # Background service worker
+│   └── background.js           # Background script for popup management
+├── test.html                   # Test page for development
+├── plan.md                     # Development roadmap
+├── CONTRIBUTING.md             # Contributors guide
+└── README.md                   # This file
 ```
 
 ## 🔧 Technical Details
@@ -134,6 +137,23 @@ Xtract/
 ## 📄 License
 
 MIT License - Feel free to use, modify, and distribute
+
+## 🤝 Contributing
+
+We welcome contributions! Please see our [Contributors Guide](CONTRIBUTING.md) for detailed information on:
+
+- Development setup and getting started
+- Code style and project structure
+- Testing guidelines and best practices
+- Feature ideas and roadmap
+- Community guidelines and code of conduct
+
+### Quick Start:
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a Pull Request
 
 ---
 

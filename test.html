@@ -3,116 +3,374 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Test Page for Xtract Extension</title>
+    <title>Xtract Extension Test Page</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
+        * {
             margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
             padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .test-sections {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding: 25px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .section:hover {
+            border-color: #4facfe;
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .section h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #4facfe;
+            padding-bottom: 10px;
+        }
+        
+        .section p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
         }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 30px;
-            border-radius: 15px;
-            backdrop-filter: blur(10px);
-        }
-        .hero {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-        .hero h1 {
-            font-size: 3em;
-            margin: 0;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-        .section {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 20px;
-            margin: 20px 0;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-        .button {
-            background: #4CAF50;
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             color: white;
-            padding: 15px 30px;
-            border: none;
-            border-radius: 25px;
-            cursor: pointer;
-            font-size: 16px;
-            transition: all 0.3s ease;
         }
-        .button:hover {
-            background: #45a049;
+        
+        .btn-success {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+        
+        .btn:hover {
             transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
         }
-        .grid {
+        
+        .card-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 20px;
             margin: 20px 0;
         }
+        
         .card {
-            background: rgba(255, 255, 255, 0.15);
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
             padding: 20px;
             border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4facfe;
+            font-weight: bold;
+        }
+        
+        .tech-stack {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .tech-stack h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .tech-tag {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
             text-align: center;
+            padding: 30px;
+        }
+        
+        .test-results {
+            background: #f0f8ff;
+            border: 2px dashed #4facfe;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .test-results h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .test-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .test-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-pass {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-fail {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <header class="hero">
-            <h1>Xtract Test Page</h1>
-            <p>Test the Chrome extension functionality</p>
+        <header>
+            <h1>Xtract Extension Test Suite</h1>
+            <p>Comprehensive testing environment for Xtract Chrome Extension</p>
         </header>
-
-        <section class="section">
-            <h2>About This Test</h2>
-            <p>This page contains various sections that you can select with the Xtract extension to test its functionality.</p>
-            <button class="button">Test Button</button>
-        </section>
-
-        <section class="section">
-            <h2>Features to Test</h2>
-            <ul>
-                <li>Section selection and highlighting</li>
-                <li>HTML extraction</li>
-                <li>CSS extraction</li>
-                <li>Tech stack detection</li>
-                <li>Download functionality</li>
-            </ul>
-        </section>
-
-        <div class="grid">
-            <div class="card">
-                <h3>Card 1</h3>
-                <p>Test content for selection</p>
-            </div>
-            <div class="card">
-                <h3>Card 2</h3>
-                <p>Another test element</p>
-            </div>
-            <div class="card">
-                <h3>Card 3</h3>
-                <p>Third card content</p>
-            </div>
+        
+        <div class="test-sections">
+            <!-- Section 1: Header and Navigation -->
+            <section class="section" id="header-section">
+                <h2>Header & Navigation</h2>
+                <p>This section contains complex header elements with gradients, shadows, and hover effects. Perfect for testing CSS extraction with advanced styling.</p>
+                <div class="button-group">
+                    <button class="btn btn-primary">Primary Button</button>
+                    <button class="btn btn-secondary">Secondary Button</button>
+                    <button class="btn btn-success">Success Button</button>
+                </div>
+            </section>
+            
+            <!-- Section 2: Feature Cards -->
+            <section class="section" id="features-section">
+                <h2>Feature Cards Grid</h2>
+                <p>Responsive grid layout with cards containing different gradients and hover effects. Tests complex CSS grid and flexbox extraction.</p>
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>Advanced CSS</h3>
+                        <p>Real computed styles extraction with property filtering and caching.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Settings Panel</h3>
+                        <p>User preferences with localStorage persistence and real-time updates.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Keyboard Shortcuts</h3>
+                        <p>Comprehensive keyboard navigation with modal interface.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Section 3: Features List -->
+            <section class="section" id="list-section">
+                <h2>Features & Capabilities</h2>
+                <p>Detailed feature list with custom styling and pseudo-elements for testing advanced CSS extraction.</p>
+                <ul class="feature-list">
+                    <li>Clean HTML extraction with proper structure</li>
+                    <li>Advanced CSS with computed styles</li>
+                    <li>Tech stack detection</li>
+                    <li>Framework conversion (Tailwind, Bootstrap, SASS)</li>
+                    <li>Keyboard shortcuts support</li>
+                    <li>Performance optimizations</li>
+                    <li>Settings and preferences</li>
+                    <li>Real-time preview</li>
+                </ul>
+            </section>
+            
+            <!-- Section 4: Tech Stack Display -->
+            <section class="section" id="tech-section">
+                <h2>Technology Stack</h2>
+                <p>Modern web technologies stack display with tags and badges for testing tech detection capabilities.</p>
+                <div class="tech-stack">
+                    <h4>Frontend Technologies</h4>
+                    <div class="tech-tags">
+                        <span class="tech-tag">HTML5</span>
+                        <span class="tech-tag">CSS3</span>
+                        <span class="tech-tag">JavaScript ES6+</span>
+                        <span class="tech-tag">Chrome Extension</span>
+                        <span class="tech-tag">Manifest V3</span>
+                    </div>
+                </div>
+                <div class="tech-stack">
+                    <h4>Styling & Design</h4>
+                    <div class="tech-tags">
+                        <span class="tech-tag">CSS Grid</span>
+                        <span class="tech-tag">Flexbox</span>
+                        <span class="tech-tag">Gradients</span>
+                        <span class="tech-tag">Animations</span>
+                        <span class="tech-tag">Responsive Design</span>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Section 5: Test Results -->
+            <section class="section" id="results-section">
+                <h2>Test Results Dashboard</h2>
+                <p>Real-time test results showing extension functionality across different scenarios.</p>
+                <div class="test-results">
+                    <h3>Extension Tests</h3>
+                    <div class="test-item">
+                        <span>CSS Extraction Performance</span>
+                        <span class="test-status status-pending">Pending</span>
+                    </div>
+                    <div class="test-item">
+                        <span>Settings Persistence</span>
+                        <span class="test-status status-pending">Pending</span>
+                    </div>
+                    <div class="test-item">
+                        <span>Keyboard Shortcuts</span>
+                        <span class="test-status status-pending">Pending</span>
+                    </div>
+                    <div class="test-item">
+                        <span>Tech Detection Accuracy</span>
+                        <span class="test-status status-pending">Pending</span>
+                    </div>
+                    <div class="test-item">
+                        <span>Modal Functionality</span>
+                        <span class="test-status status-pending">Pending</span>
+                    </div>
+                </div>
+            </section>
         </div>
-
-        <footer class="section">
-            <p>© 2024 Test Page for Xtract Extension</p>
+        
+        <footer>
+            <p>&copy; 2024 Xtract Extension Test Suite | Built for comprehensive testing</p>
         </footer>
     </div>
-
+    
     <script>
-        // Add some interactive elements
-        document.querySelectorAll('.button').forEach(button => {
-            button.addEventListener('click', function() {
-                alert('Button clicked!');
+        // Add some interactive elements for testing
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simulate tech stack detection
+            window.gtag = function() { console.log('Google Analytics detected'); };
+            window.jQuery = function() { console.log('jQuery detected'); };
+            
+            // Add click handlers for testing
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    console.log('Button clicked:', this.textContent);
+                });
+            });
+            
+            // Add hover effects for testing
+            document.querySelectorAll('.card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
             });
         });
     </script>
